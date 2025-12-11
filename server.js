@@ -9,7 +9,12 @@ const Appointment = require('./models/AppointmentModel');
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+    allowedHeaders: ['Content-Type']
+}));
+
 app.use(express.json());
 
 // Database Connection
